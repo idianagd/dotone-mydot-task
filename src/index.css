@@ -1,12 +1,11 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: IRANSans, Vazirmatn, Vazir, Tahoma, system-ui, sans-serif;
-
+  --font-sans: IRANSans, "Vazirmatn", Vazir, Tahoma, system-ui, sans-serif;
 }
 
 :root {
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  /*  */
 }
 
 body {

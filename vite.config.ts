@@ -1,18 +1,19 @@
-import react, { reactCompilerPreset } from '@vitejs/plugin-react'
-import babel from '@rolldown/plugin-babel'
-import tailwindcss from '@tailwindcss/vite'
-import { defineConfig } from 'vite'
+import react, { reactCompilerPreset } from "@vitejs/plugin-react";
+import babel from "@rolldown/plugin-babel";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "vite";
 
 // https://vite.dev/config/
-export default defineConfig({
-  base: '/dotone-mydot-task/',
+export default defineConfig(({ command }) => ({
+  base: command === "build" ? "/dotone-mydot-task/" : "/",
+
   devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
+    apply: "serve",
   },
+
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
   ],
-})
+}));
